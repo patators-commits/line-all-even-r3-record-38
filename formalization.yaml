@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A 38-Point Non-Planar Line-All-Even Set in R^3 (Improving the 40-Point Upper Bound of arXiv:2612.11566)"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    resolving the R^3 upper-bound improvement question (Problem 5.1, < 40 points) of Daniel
+    Kalmanovich and Gabriel Nivasch (arXiv:2612.11566, December 2026;
+    FormalConjectures/Arxiv/2612.11566/LineAllEvenSets.lean) via a C_3-symmetric F_2-convolution
+    construction S = (B x {0}) union (A x {-1, 1}) in Z^3 subset R^3 (|A| = 4, |B| = 30,
+    |S| = 38) with full affine span affineSpan R S = top and an even number of occupied parallel
+    lines in every nonzero direction u in R^3 \ {0}.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05B25"]
+
+sources:
+  - title: "Line-all-even sets in all dimensions"
+    authors:
+      - "Daniel Kalmanovich"
+      - "Gabriel Nivasch"
+    id: "https://arxiv.org/abs/2612.11566"
+    type: "paper"
+    location: "arXiv:2612.11566 [math.CO], December 2026, Problem 5.1 (improving the 40-point non-planar bound in R^3)"
+    relationship: "extends"
+    author_endorsement: "not-contacted"
+    note: >-
+      Constructs a 40-point non-planar line-all-even set in R^3 and asks in Problem 5.1 for
+      smaller non-planar constructions; improved here to 38 points.
+  - title: "Action Sufficiency, Resource Economy, and Distributed Intelligence"
+    authors:
+      - "Aleksei Voskresenskii"
+    id: "https://doi.org/10.5281/zenodo.25601139"
+    type: "paper"
+    location: "Zenodo Monograph doi:10.5281/zenodo.25601139 (Concept DOI 10.5281/zenodo.25601138), Chapter 7"
+    relationship: "background"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Cross-architecture falsification and F_2 algebraic compression methodology used to discover the 38-point C_3-symmetric witness."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2612.11566/LineAllEvenSets.lean"
+    relationship: "adapts"
+    note: "Matches the quotient projection definition (Submodule.span R {u}).mkQ '' S and full affine-span requirement affineSpan R S = top."
+
+status:
+  scope: >-
+    Unconditionally proves non_planar_line_all_even_38 and record_38 in R^3 using kernel-checked
+    decide +kernel finite parity certificates (zero sorry, zero native_decide, standard axioms only).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "gemini-4-carbon"
+      framework: "F_2 Convolution / CP-SAT Symmetry Search + Lean 4.37.1 Kernel Verification"
+      tool_setup: >-
+        C_3-symmetric F_2-convolution search over Z^2 x {-1, 0, 1} paired with kernel-reduced
+        wedge-product line-equivalence certification in Lean 4.37.1, con-ron, and NanoDa.
+      cost:
+        wall_time: "2 hours"
+        spend_usd: "subscription-based"
+        hardware: "Linux verification node + 64 GB burst build worker"
+      prompting_notes: >-
+        Reduced all infinite directions u in R^3 \ {0} to pairwise difference directions of the
+        38 integer points via exterior wedge products, checked entirely inside the Lean kernel.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704).
+
+fidelity:
+  divergences: >-
+    None: IsLineAllEvenFC uses the exact quotient map (Submodule.span R {u}).mkQ '' S from
+    FormalConjectures/Arxiv/2612.11566/LineAllEvenSets.lean alongside full affineSpan R S = top.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed by Aleksei Voskresenskii: verified definitional equivalence with upstream
+    LineAllEvenSets.lean, confirmed zero sorry and zero native_decide (using decide +kernel),
+    and verified Challenge/Solution equivalence via lake comparator across Lean, NanoDa, and con-ron.
+
+alignment:
+  namespace: "LineEven38"
+  statements:
+    - source: "38-point non-planar line-all-even set in R^3 improving the 40-point bound of Kalmanovich-Nivasch (arXiv:2612.11566, Problem 5.1)"
+      lean: "LineEven38.non_planar_line_all_even_38"
+      module: "Solution"
+      status: "proved"
+      note: "Proves existence of S subset R^3 with IsLineAllEvenFC S, affineSpan R S = top, and S.ncard = 38."
+    - source: "Parametric parallel-line equivalence of the 38-point non-planar R^3 configuration"
+      lean: "LineEven38.record_38"
+      module: "Solution"
+      status: "proved"
+      note: "Proves existence of finite S subset R^3 with S.ncard = 38, affineSpan R S = top, and IsLineAllEven S."
+
+acknowledgements: >-
+  Daniel Kalmanovich and Gabriel Nivasch (arXiv:2612.11566), the Google DeepMind Formal Conjectures
+  maintainers, and the Lean 4, Mathlib4, leanprover/comparator, and Palomar Registry teams.
