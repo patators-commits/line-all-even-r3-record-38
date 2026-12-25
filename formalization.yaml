@@ -29,7 +29,7 @@ sources:
     id: "https://arxiv.org/abs/2612.11566"
     type: "paper"
     location: "arXiv:2612.11566 [math.CO], December 2026, Problem 5.1 (improving the 40-point non-planar bound in R^3)"
-    relationship: "extends"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
       Constructs a 40-point non-planar line-all-even set in R^3 and asks in Problem 5.1 for
