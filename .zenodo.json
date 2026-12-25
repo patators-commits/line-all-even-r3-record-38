@@ -1,0 +1,32 @@
+{
+  "title": "A 38-Point Non-Planar Line-All-Even Set in R^3 (Improving the 40-Point Upper Bound of arXiv:2612.11566)",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) resolving the R^3 upper-bound improvement question (Problem 5.1, < 40 points) of Daniel Kalmanovich and Gabriel Nivasch (arXiv:2612.11566, December 2026; FormalConjectures/Arxiv/2612.11566/LineAllEvenSets.lean) via a C_3-symmetric F_2-convolution construction S = (B x {0}) union (A x {-1, 1}) in Z^3 subset R^3 (|A| = 4, |B| = 30, |S| = 38) with full affine span affineSpan R S = top and an even number of occupied parallel lines in every nonzero direction u in R^3 \\ {0}.</p><p>Verified with zero <code>sorry</code> and zero <code>native_decide</code> across three independent Lean 4 kernels (<code>Lean v4.37.1</code>, <code>con-ron</code>, and <code>NanoDa</code>) via <code>lake comparator</code>, accompanying <em>Action Sufficiency, Resource Economy, and Distributed Intelligence</em> (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "discrete geometry",
+    "line-all-even sets",
+    "combinatorial geometry",
+    "Action Sufficiency Theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/line-all-even-r3-record-38",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
